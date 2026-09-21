@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive walkthrough of Runtime Impact Graph's neutral city-guide showcase."
+    />
+    <meta name="theme-color" content="#081315" />
+    <title>Runtime Impact Graph — See the path your runtime took</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      document.documentElement.className = 'js';
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#walkthrough">Skip to the walkthrough</a>
+
+    <header class="hero">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="./" aria-label="Runtime Impact Graph home">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="9" cy="20" r="4" />
+            <circle cx="30" cy="9" r="4" />
+            <circle cx="30" cy="31" r="4" />
+            <path d="M13 19 26 11M13 22l13 7" />
+          </svg>
+          <span>Runtime Impact Graph</span>
+        </a>
+        <span class="version">v0.1 · neutral showcase</span>
+      </nav>
+
+      <div class="hero__texture" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow"><span></span> Runtime evidence, made navigable</p>
+        <h1>See the path your<br /><em>runtime actually took.</em></h1>
+        <p class="hero__lede">
+          Capture semantic dependencies during real Node.js execution. Then
+          inspect a deterministic graph you can explain, diff, and merge.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#walkthrough">
+            Walk the graph
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="m5 7 5 5 5-5" />
+            </svg>
+          </a>
+          <a class="button button--quiet" href="./data/neutral-showcase.json">
+            View canonical JSON
+          </a>
+        </div>
+      </div>
+      <dl class="hero__facts" aria-label="Showcase facts">
+        <div>
+          <dt>07</dt>
+          <dd>semantic nodes</dd>
+        </div>
+        <div>
+          <dt>07</dt>
+          <dd>aggregate edges</dd>
+        </div>
+        <div>
+          <dt>00</dt>
+          <dd>package dependencies</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section
+        class="walkthrough"
+        id="walkthrough"
+        aria-labelledby="walkthrough-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow--dark">
+              <span></span> One capture, five beats
+            </p>
+            <h2 id="walkthrough-title">Follow one request through the city.</h2>
+          </div>
+          <p>
+            Two synthetic routes share the same recommendation capability. Step
+            through how their runtime structure becomes evidence.
+          </p>
+        </div>
+
+        <noscript>
+          <div class="noscript-note">
+            <p>
+              JavaScript is off, so the complete graph is shown at once. The
+              legend and explanation below remain fully available.
+            </p>
+            <ol>
+              <li>Two routes enter as named semantic scopes.</li>
+              <li>Both routes reuse the Recommend places capability.</li>
+              <li>The capability contains the Place context loader.</li>
+              <li>Catalog and forecast appear as observed prerequisites.</li>
+              <li>Context becomes ranked places, completing the graph.</li>
+            </ol>
+          </div>
+        </noscript>
+
+        <div class="experience">
+          <div class="graph-shell">
+            <div class="graph-shell__topline">
+              <span>capture / city-guide / 002</span>
+              <span class="live-indicator"><i></i> deterministic snapshot</span>
+            </div>
+
+            <svg
+              class="graph"
+              viewBox="0 0 1000 650"
+              role="img"
+              aria-labelledby="graph-title graph-description"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <title id="graph-title">Runtime Impact Graph showcase</title>
+              <desc id="graph-description">
+                Two city-guide routes contain one recommendation capability. The
+                capability contains a context loader. Catalog and forecast
+                resources feed the loader, which produces ranked places for the
+                recommendation capability.
+              </desc>
+              <defs>
+                <pattern
+                  id="grid"
+                  width="32"
+                  height="32"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M32 0H0v32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                  />
+                </pattern>
+                <marker
+                  id="arrow-dependency"
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="7"
+                  refY="4"
+                  orient="auto"
+                  markerUnits="strokeWidth"
+                >
+                  <path d="M0 0 8 4 0 8Z" />
+                </marker>
+                <marker
+                  id="arrow-containment"
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="7"
+                  refY="4"
+                  orient="auto"
+                  markerUnits="strokeWidth"
+                >
+                  <path d="M0 0 8 4 0 8Z" />
+                </marker>
+                <filter
+                  id="node-shadow"
+                  x="-30%"
+                  y="-30%"
+                  width="160%"
+                  height="160%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="8"
+                    stdDeviation="8"
+                    flood-opacity=".16"
+                  />
+                </filter>
+              </defs>
+
+              <rect
+                class="graph__grid"
+                width="1000"
+                height="650"
+                rx="20"
+                fill="url(#grid)"
+              />
+
+              <g
+                class="edge edge--contains graph-item"
+                data-visible-step="2"
+                data-from="route:discover"
+                data-to="capability:recommend-places"
+                data-kind="contains"
+              >
+                <path class="edge__line" d="M775 132C775 200 856 195 875 270" />
+                <circle class="edge__pulse" r="5">
+                  <animateMotion
+                    dur="2.5s"
+                    repeatCount="indefinite"
+                    path="M775 132C775 200 856 195 875 270"
+                  />
+                </circle>
+              </g>
+              <g
+                class="edge edge--contains graph-item"
+                data-visible-step="2"
+                data-from="route:weekend-plan"
+                data-to="capability:recommend-places"
+                data-kind="contains"
+              >
+                <path class="edge__line" d="M775 518C775 450 856 455 875 380" />
+                <circle class="edge__pulse" r="5">
+                  <animateMotion
+                    dur="2.5s"
+                    begin="-.8s"
+                    repeatCount="indefinite"
+                    path="M775 518C775 450 856 455 875 380"
+                  />
+                </circle>
+              </g>
+              <g
+                class="edge edge--contains graph-item"
+                data-visible-step="3"
+                data-from="capability:recommend-places"
+                data-to="loader:place-context"
+                data-kind="contains"
+              >
+                <path class="edge__line" d="M800 286C675 174 441 174 395 268" />
+                <circle class="edge__pulse" r="5">
+                  <animateMotion
+                    dur="3.2s"
+                    repeatCount="indefinite"
+                    path="M800 286C675 174 441 174 395 268"
+                  />
+                </circle>
+              </g>
+              <g
+                class="edge edge--depends graph-item"
+                data-visible-step="4"
+                data-from="resource:catalog-api"
+                data-to="loader:place-context"
+                data-kind="dependsOn"
+              >
+                <path class="edge__line" d="M230 174C270 174 258 292 300 305" />
+                <circle class="edge__pulse" r="5">
+                  <animateMotion
+                    dur="2.2s"
+                    repeatCount="indefinite"
+                    path="M230 174C270 174 258 292 300 305"
+                  />
+                </circle>
+              </g>
+              <g
+                class="edge edge--depends graph-item"
+                data-visible-step="4"
+                data-from="resource:forecast-api"
+                data-to="loader:place-context"
+                data-kind="dependsOn"
+              >
+                <path class="edge__line" d="M230 456C270 456 258 348 300 335" />
+                <circle class="edge__pulse" r="5">
+                  <animateMotion
+                    dur="2.2s"
+                    begin="-.7s"
+                    repeatCount="indefinite"
+                    path="M230 456C270 456 258 348 300 335"
+                  />
+                </circle>
+              </g>
+              <g
+                class="edge edge--depends graph-item"
+                data-visible-step="5"
+                data-from="loader:place-context"
+                data-to="derived:ranked-places"
+                data-kind="dependsOn"
+              >
+                <path class="edge__line" d="M490 324H550" />
+                <circle class="edge__pulse" r="5">
+                  <animateMotion
+                    dur="1.5s"
+                    repeatCount="indefinite"
+                    path="M490 324H550"
+                  />
+                </circle>
+              </g>
+              <g
+                class="edge edge--depends graph-item"
+                data-visible-step="5"
+                data-from="derived:ranked-places"
+                data-to="capability:recommend-places"
+                data-kind="dependsOn"
+              >
+                <path class="edge__line" d="M740 324H790" />
+                <circle class="edge__pulse" r="5">
+                  <animateMotion
+                    dur="1.5s"
+                    begin="-.5s"
+                    repeatCount="indefinite"
+                    path="M740 324H790"
+                  />
+                </circle>
+              </g>
+
+              <g
+                class="node node--route graph-item"
+                data-visible-step="1"
+                data-node="route:discover"
+                transform="translate(650 42)"
+                filter="url(#node-shadow)"
+              >
+                <rect width="250" height="90" rx="16" />
+                <circle cx="25" cy="24" r="6" />
+                <text class="node__kind" x="40" y="29">ROUTE · 01 OBS</text>
+                <text class="node__label" x="20" y="62">Discover route</text>
+                <path class="node__glyph" d="M213 58h17m-7-7 7 7-7 7" />
+              </g>
+              <g
+                class="node node--route graph-item"
+                data-visible-step="1"
+                data-node="route:weekend-plan"
+                transform="translate(650 518)"
+                filter="url(#node-shadow)"
+              >
+                <rect width="250" height="90" rx="16" />
+                <circle cx="25" cy="24" r="6" />
+                <text class="node__kind" x="40" y="29">ROUTE · 01 OBS</text>
+                <text class="node__label" x="20" y="62">
+                  Weekend plan route
+                </text>
+                <path class="node__glyph" d="M213 58h17m-7-7 7 7-7 7" />
+              </g>
+              <g
+                class="node node--capability graph-item"
+                data-visible-step="2"
+                data-node="capability:recommend-places"
+                transform="translate(790 270)"
+                filter="url(#node-shadow)"
+              >
+                <rect width="190" height="110" rx="16" />
+                <circle cx="25" cy="24" r="6" />
+                <text class="node__kind" x="40" y="29">CAPABILITY</text>
+                <text class="node__label" x="20" y="65">Recommend</text>
+                <text class="node__label" x="20" y="87">places</text>
+                <text class="node__count" x="151" y="92">×2</text>
+              </g>
+              <g
+                class="node node--loader graph-item"
+                data-visible-step="3"
+                data-node="loader:place-context"
+                transform="translate(300 270)"
+                filter="url(#node-shadow)"
+              >
+                <rect width="190" height="110" rx="16" />
+                <circle cx="25" cy="24" r="6" />
+                <text class="node__kind" x="40" y="29">LOADER</text>
+                <text class="node__label" x="20" y="65">Place context</text>
+                <text class="node__label" x="20" y="87">loader</text>
+                <text class="node__count" x="151" y="92">×2</text>
+              </g>
+              <g
+                class="node node--resource graph-item"
+                data-visible-step="4"
+                data-node="resource:catalog-api"
+                transform="translate(40 129)"
+                filter="url(#node-shadow)"
+              >
+                <rect width="190" height="90" rx="16" />
+                <circle cx="25" cy="24" r="6" />
+                <text class="node__kind" x="40" y="29">RESOURCE · ×2</text>
+                <text class="node__label" x="20" y="62">Place catalog API</text>
+              </g>
+              <g
+                class="node node--resource graph-item"
+                data-visible-step="4"
+                data-node="resource:forecast-api"
+                transform="translate(40 411)"
+                filter="url(#node-shadow)"
+              >
+                <rect width="190" height="90" rx="16" />
+                <circle cx="25" cy="24" r="6" />
+                <text class="node__kind" x="40" y="29">RESOURCE · ×2</text>
+                <text class="node__label" x="20" y="62">Forecast API</text>
+              </g>
+              <g
+                class="node node--derived graph-item"
+                data-visible-step="5"
+                data-node="derived:ranked-places"
+                transform="translate(550 270)"
+                filter="url(#node-shadow)"
+              >
+                <rect width="190" height="110" rx="16" />
+                <circle cx="25" cy="24" r="6" />
+                <text class="node__kind" x="40" y="29">DERIVED</text>
+                <text class="node__label" x="20" y="65">Ranked</text>
+                <text class="node__label" x="20" y="87">places</text>
+                <text class="node__count" x="151" y="92">×2</text>
+              </g>
+            </svg>
+
+            <div class="legend" aria-label="Graph legend">
+              <div>
+                <i class="legend__line legend__line--solid"></i
+                ><span
+                  ><b>dependsOn</b><small>prerequisite → dependent</small></span
+                >
+              </div>
+              <div>
+                <i class="legend__line legend__line--dash"></i
+                ><span><b>contains</b><small>owner → active scope</small></span>
+              </div>
+              <div>
+                <i class="legend__node"></i
+                ><span><b>×2</b><small>aggregate observations</small></span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="story" aria-label="Walkthrough controls">
+            <div class="story__counter">
+              <span id="step-number">01</span> / 05
+            </div>
+            <div class="story__copy" aria-live="polite" aria-atomic="true">
+              <p id="step-kicker">Request entry</p>
+              <h3 id="step-title">Two routes enter.</h3>
+              <p id="step-body">
+                Discover and Weekend plan run concurrently. Each becomes a named
+                semantic scope—useful evidence, without tracing every function
+                call.
+              </p>
+            </div>
+
+            <div class="playback">
+              <button
+                class="playback__button"
+                id="play-toggle"
+                type="button"
+                aria-label="Pause walkthrough"
+              >
+                <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M6 4v12M14 4v12" />
+                </svg>
+                <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m7 4 9 6-9 6Z" />
+                </svg>
+                <span>Pause</span>
+              </button>
+              <button
+                class="playback__button playback__button--quiet"
+                id="replay"
+                type="button"
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 7V3m0 0h4M4 3l3 3a6 6 0 1 1-2 7" />
+                </svg>
+                Replay
+              </button>
+            </div>
+
+            <ol class="timeline" aria-label="Showcase timeline">
+              <li>
+                <button
+                  type="button"
+                  data-step="1"
+                  data-kicker="Request entry"
+                  data-title="Two routes enter."
+                  data-body="Discover and Weekend plan run concurrently. Each becomes a named semantic scope—useful evidence, without tracing every function call."
+                >
+                  <span class="timeline__dot"></span
+                  ><span><b>Routes</b><small>Capture entry scopes</small></span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-step="2"
+                  data-kicker="Shared scope"
+                  data-title="One capability is reused."
+                  data-body="Both routes enter Recommend places. The two containment edges preserve ownership while the node's ×2 count keeps repeated observations compact."
+                >
+                  <span class="timeline__dot"></span
+                  ><span
+                    ><b>Capability</b
+                    ><small>Reveal shared behavior</small></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-step="3"
+                  data-kicker="Nested context"
+                  data-title="The loader gathers context."
+                  data-body="Recommend places contains the Place context loader. Containment records which semantic scope was active—not a static import relationship."
+                >
+                  <span class="timeline__dot"></span
+                  ><span><b>Loader</b><small>Enter nested work</small></span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-step="4"
+                  data-kicker="Observed prerequisites"
+                  data-title="Runtime inputs appear."
+                  data-body="The catalog and forecast resources were both observed, then declared as prerequisites of the loader. Arrowheads point toward the dependent node."
+                >
+                  <span class="timeline__dot"></span
+                  ><span
+                    ><b>Resources</b><small>Connect prerequisites</small></span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-step="5"
+                  data-kicker="Deterministic result"
+                  data-title="Evidence becomes a graph."
+                  data-body="The loader feeds Ranked places, which feeds Recommend places. Repeated executions aggregate into stable counts and canonical output—not an event log."
+                >
+                  <span class="timeline__dot"></span
+                  ><span><b>Result</b><small>Complete the graph</small></span>
+                </button>
+              </li>
+            </ol>
+            <p class="shortcut-hint">
+              ← → to step · Space to play/pause · R to replay
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="meaning" aria-labelledby="meaning-title">
+        <div class="meaning__number" aria-hidden="true">02</div>
+        <div>
+          <p class="eyebrow eyebrow--dark">
+            <span></span> Read the signal honestly
+          </p>
+          <h2 id="meaning-title">
+            Observed is evidence.<br />Unobserved is <em>unknown.</em>
+          </h2>
+        </div>
+        <div class="meaning__cards">
+          <article>
+            <span class="status status--seen">Observed</span>
+            <h3>A captured execution used this path.</h3>
+            <p>
+              Nodes and edges summarize what the instrumented run actually
+              entered or declared. Counts aggregate repeated observations.
+            </p>
+          </article>
+          <article>
+            <span class="status status--unknown">Unobserved</span>
+            <h3>No claim about paths you did not capture.</h3>
+            <p>
+              An absent edge means “not observed in these executions.” It does
+              not prove that a dependency cannot exist.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="boundary" aria-label="Library boundary">
+        <p>Small by design</p>
+        <h2>Semantic runtime structure.<br /><em>Nothing hidden.</em></h2>
+        <ul>
+          <li>Framework-independent</li>
+          <li>No runtime dependencies</li>
+          <li>No network requests</li>
+          <li>Canonical JSON + DOT</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand brand--footer" href="./">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="9" cy="20" r="4" />
+          <circle cx="30" cy="9" r="4" />
+          <circle cx="30" cy="31" r="4" />
+          <path d="M13 19 26 11M13 22l13 7" />
+        </svg>
+        Runtime Impact Graph
+      </a>
+      <p>A neutral synthetic showcase · no telemetry · no remote assets</p>
+    </footer>
+
+    <script src="./demo.js" defer></script>
+  </body>
+</html>

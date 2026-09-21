@@ -13,6 +13,10 @@ distributed tracing, or prove that an unobserved dependency is impossible.
 
 ## See it work
 
+[Explore the interactive Runtime Impact Graph demo](https://havesomecode.github.io/runtime-impact-graph/)
+to step through the checked city-guide showcase in your browser. It is a
+dependency-free static site: no telemetry, remote assets, or network requests.
+
 The neutral showcase models two city-guide routes that share a recommendation
 capability. That capability loads a place catalog and a forecast, then derives a
 ranked set of places. The example uses only synthetic names and local delays; it
@@ -50,6 +54,22 @@ dot -Tsvg examples/generated/neutral-showcase.dot \
 ```
 
 The project does not install Graphviz or require it at runtime.
+
+### Preview the interactive demo locally
+
+Build the same static directory deployed to GitHub Pages:
+
+```sh
+npm run site:preview
+```
+
+Then open the local URL printed by the preview script. You can also open
+`site-dist/index.html` directly; all asset paths are relative. Verify the demo,
+its checked graph parity, local-only assets, and JavaScript syntax with:
+
+```sh
+npm run site:check
+```
 
 ## Use the library
 

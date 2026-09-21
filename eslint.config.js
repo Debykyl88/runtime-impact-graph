@@ -9,7 +9,7 @@ const typeChecked = tseslint.configs.recommendedTypeChecked.map((config) => ({
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**'],
+    ignores: ['dist/**', 'node_modules/**', 'site-dist/**'],
   },
   eslint.configs.recommended,
   ...typeChecked,
@@ -17,6 +17,12 @@ export default tseslint.config(
     files: ['**/*.{js,mjs}'],
     languageOptions: {
       globals: globals.node,
+    },
+  },
+  {
+    files: ['site/**/*.js'],
+    languageOptions: {
+      globals: globals.browser,
     },
   },
   {
