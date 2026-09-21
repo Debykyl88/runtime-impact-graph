@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="An interactive walkthrough of Runtime Impact Graph's neutral city-guide showcase."
+      content="An interactive walkthrough of a Node.js recommendation API runtime capture."
     />
     <meta name="theme-color" content="#081315" />
     <title>Runtime Impact Graph — See the path your runtime took</title>
@@ -94,11 +94,17 @@
               legend and explanation below remain fully available.
             </p>
             <ol>
-              <li>Two routes enter as named semantic scopes.</li>
-              <li>Both routes reuse the Recommend places capability.</li>
-              <li>The capability contains the Place context loader.</li>
-              <li>Catalog and forecast appear as observed prerequisites.</li>
-              <li>Context becomes ranked places, completing the graph.</li>
+              <li>
+                GET /api/discover and POST /api/weekend-plans enter as scopes.
+              </li>
+              <li>Both requests call getRecommendedPlaces().</li>
+              <li>getRecommendedPlaces() contains loadPlaceContext().</li>
+              <li>
+                GET /v1/places and GET /v1/forecast are observed prerequisites.
+              </li>
+              <li>
+                loadPlaceContext() feeds rankPlaces(), completing the graph.
+              </li>
             </ol>
           </div>
         </noscript>
@@ -106,7 +112,7 @@
         <div class="experience">
           <div class="graph-shell">
             <div class="graph-shell__topline">
-              <span>capture / city-guide / 002</span>
+              <span>capture / recommendation-api / 002</span>
               <span class="live-indicator"><i></i> deterministic snapshot</span>
             </div>
 
@@ -119,10 +125,10 @@
             >
               <title id="graph-title">Runtime Impact Graph showcase</title>
               <desc id="graph-description">
-                Two city-guide routes contain one recommendation capability. The
-                capability contains a context loader. Catalog and forecast
-                resources feed the loader, which produces ranked places for the
-                recommendation capability.
+                GET /api/discover and POST /api/weekend-plans both call
+                getRecommendedPlaces(). It contains loadPlaceContext(). GET
+                /v1/places and GET /v1/forecast feed the loader, which passes
+                normalized context to rankPlaces().
               </desc>
               <defs>
                 <pattern
@@ -310,7 +316,9 @@
                 <rect width="250" height="90" rx="16" />
                 <circle cx="25" cy="24" r="6" />
                 <text class="node__kind" x="40" y="29">ROUTE · 01 OBS</text>
-                <text class="node__label" x="20" y="62">Discover route</text>
+                <text class="node__label node__label--code" x="20" y="62">
+                  GET /api/discover
+                </text>
                 <path class="node__glyph" d="M213 58h17m-7-7 7 7-7 7" />
               </g>
               <g
@@ -323,8 +331,8 @@
                 <rect width="250" height="90" rx="16" />
                 <circle cx="25" cy="24" r="6" />
                 <text class="node__kind" x="40" y="29">ROUTE · 01 OBS</text>
-                <text class="node__label" x="20" y="62">
-                  Weekend plan route
+                <text class="node__label node__label--code" x="20" y="62">
+                  POST /api/weekend-plans
                 </text>
                 <path class="node__glyph" d="M213 58h17m-7-7 7 7-7 7" />
               </g>
@@ -338,8 +346,9 @@
                 <rect width="190" height="110" rx="16" />
                 <circle cx="25" cy="24" r="6" />
                 <text class="node__kind" x="40" y="29">CAPABILITY</text>
-                <text class="node__label" x="20" y="65">Recommend</text>
-                <text class="node__label" x="20" y="87">places</text>
+                <text class="node__label node__label--code" x="20" y="76">
+                  getRecommendedPlaces()
+                </text>
                 <text class="node__count" x="151" y="92">×2</text>
               </g>
               <g
@@ -352,8 +361,9 @@
                 <rect width="190" height="110" rx="16" />
                 <circle cx="25" cy="24" r="6" />
                 <text class="node__kind" x="40" y="29">LOADER</text>
-                <text class="node__label" x="20" y="65">Place context</text>
-                <text class="node__label" x="20" y="87">loader</text>
+                <text class="node__label node__label--code" x="20" y="76">
+                  loadPlaceContext()
+                </text>
                 <text class="node__count" x="151" y="92">×2</text>
               </g>
               <g
@@ -366,7 +376,7 @@
                 <rect width="190" height="90" rx="16" />
                 <circle cx="25" cy="24" r="6" />
                 <text class="node__kind" x="40" y="29">RESOURCE · ×2</text>
-                <text class="node__label" x="20" y="62">Place catalog API</text>
+                <text class="node__label" x="20" y="62">GET /v1/places</text>
               </g>
               <g
                 class="node node--resource graph-item"
@@ -378,7 +388,7 @@
                 <rect width="190" height="90" rx="16" />
                 <circle cx="25" cy="24" r="6" />
                 <text class="node__kind" x="40" y="29">RESOURCE · ×2</text>
-                <text class="node__label" x="20" y="62">Forecast API</text>
+                <text class="node__label" x="20" y="62">GET /v1/forecast</text>
               </g>
               <g
                 class="node node--derived graph-item"
@@ -390,8 +400,9 @@
                 <rect width="190" height="110" rx="16" />
                 <circle cx="25" cy="24" r="6" />
                 <text class="node__kind" x="40" y="29">DERIVED</text>
-                <text class="node__label" x="20" y="65">Ranked</text>
-                <text class="node__label" x="20" y="87">places</text>
+                <text class="node__label node__label--code" x="20" y="76">
+                  rankPlaces()
+                </text>
                 <text class="node__count" x="151" y="92">×2</text>
               </g>
             </svg>
@@ -420,11 +431,11 @@
             </div>
             <div class="story__copy" aria-live="polite" aria-atomic="true">
               <p id="step-kicker">Request entry</p>
-              <h3 id="step-title">Two routes enter.</h3>
+              <h3 id="step-title">Two HTTP requests enter.</h3>
               <p id="step-body">
-                Discover and Weekend plan run concurrently. Each becomes a named
-                semantic scope—useful evidence, without tracing every function
-                call.
+                GET /api/discover and POST /api/weekend-plans run concurrently.
+                Each becomes a named semantic scope—useful evidence, without
+                tracing every function call.
               </p>
             </div>
 
@@ -461,11 +472,14 @@
                   type="button"
                   data-step="1"
                   data-kicker="Request entry"
-                  data-title="Two routes enter."
-                  data-body="Discover and Weekend plan run concurrently. Each becomes a named semantic scope—useful evidence, without tracing every function call."
+                  data-title="Two HTTP requests enter."
+                  data-body="GET /api/discover and POST /api/weekend-plans run concurrently. Each becomes a named semantic scope—useful evidence, without tracing every function call."
                 >
                   <span class="timeline__dot"></span
-                  ><span><b>Routes</b><small>Capture entry scopes</small></span>
+                  ><span
+                    ><b>HTTP requests</b
+                    ><small>Capture entry scopes</small></span
+                  >
                 </button>
               </li>
               <li>
@@ -474,7 +488,7 @@
                   data-step="2"
                   data-kicker="Shared scope"
                   data-title="One capability is reused."
-                  data-body="Both routes enter Recommend places. The two containment edges preserve ownership while the node's ×2 count keeps repeated observations compact."
+                  data-body="Both requests call getRecommendedPlaces(). The two containment edges preserve ownership while the node's ×2 count keeps repeated observations compact."
                 >
                   <span class="timeline__dot"></span
                   ><span
@@ -489,7 +503,7 @@
                   data-step="3"
                   data-kicker="Nested context"
                   data-title="The loader gathers context."
-                  data-body="Recommend places contains the Place context loader. Containment records which semantic scope was active—not a static import relationship."
+                  data-body="getRecommendedPlaces() contains loadPlaceContext(). Containment records which semantic scope was active—not a static import relationship."
                 >
                   <span class="timeline__dot"></span
                   ><span><b>Loader</b><small>Enter nested work</small></span>
@@ -501,7 +515,7 @@
                   data-step="4"
                   data-kicker="Observed prerequisites"
                   data-title="Runtime inputs appear."
-                  data-body="The catalog and forecast resources were both observed, then declared as prerequisites of the loader. Arrowheads point toward the dependent node."
+                  data-body="GET /v1/places and GET /v1/forecast were observed, then declared as prerequisites of loadPlaceContext(). Arrowheads point toward the dependent node."
                 >
                   <span class="timeline__dot"></span
                   ><span
@@ -515,7 +529,7 @@
                   data-step="5"
                   data-kicker="Deterministic result"
                   data-title="Evidence becomes a graph."
-                  data-body="The loader feeds Ranked places, which feeds Recommend places. Repeated executions aggregate into stable counts and canonical output—not an event log."
+                  data-body="loadPlaceContext() feeds rankPlaces(), which feeds getRecommendedPlaces(). Repeated executions aggregate into stable counts and canonical output—not an event log."
                 >
                   <span class="timeline__dot"></span
                   ><span><b>Result</b><small>Complete the graph</small></span>

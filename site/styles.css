@@ -425,6 +425,13 @@ h1 em,
   font-weight: 650;
 }
 
+.node__label--code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
 .node__count {
   fill: var(--coral-bright);
   font-family: Georgia, serif;

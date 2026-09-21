@@ -14,41 +14,41 @@ const nodes = {
   catalog: {
     id: 'resource:catalog-api',
     kind: 'resource',
-    label: 'Place catalog API',
+    label: 'GET /v1/places',
   },
   discover: {
     id: 'route:discover',
     kind: 'route',
-    label: 'Discover route',
+    label: 'GET /api/discover',
   },
   forecast: {
     id: 'resource:forecast-api',
     kind: 'resource',
-    label: 'Forecast API',
+    label: 'GET /v1/forecast',
   },
   loader: {
     id: 'loader:place-context',
     kind: 'loader',
-    label: 'Place context loader',
+    label: 'loadPlaceContext()',
   },
   ranked: {
     id: 'derived:ranked-places',
     kind: 'derived',
-    label: 'Ranked places',
+    label: 'rankPlaces()',
   },
   recommend: {
     id: 'capability:recommend-places',
     kind: 'capability',
-    label: 'Recommend places',
+    label: 'getRecommendedPlaces()',
   },
   weekendPlan: {
     id: 'route:weekend-plan',
     kind: 'route',
-    label: 'Weekend plan route',
+    label: 'POST /api/weekend-plans',
   },
 } as const satisfies Record<string, NodeDescriptor>;
 
-async function captureRoute(
+async function captureRequest(
   graph: ReturnType<typeof createGraph>,
   route: NodeDescriptor,
   waitMilliseconds: number,
@@ -76,8 +76,8 @@ export async function buildNeutralShowcase(): Promise<GraphSnapshotV1> {
   const graph = createGraph({ metadataSchema: {} });
 
   await Promise.all([
-    captureRoute(graph, nodes.discover, 2),
-    captureRoute(graph, nodes.weekendPlan, 0),
+    captureRequest(graph, nodes.discover, 2),
+    captureRequest(graph, nodes.weekendPlan, 0),
   ]);
 
   return graph.snapshot();

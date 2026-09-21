@@ -45,6 +45,18 @@ describe('neutral showcase', () => {
         'route:weekend-plan',
       ],
     );
+    assert.deepEqual(
+      snapshot.nodes.map((node) => node.label),
+      [
+        'getRecommendedPlaces()',
+        'rankPlaces()',
+        'loadPlaceContext()',
+        'GET /v1/places',
+        'GET /v1/forecast',
+        'GET /api/discover',
+        'POST /api/weekend-plans',
+      ],
+    );
     assert.deepEqual(snapshot.cycles, []);
     assert.deepEqual(snapshot.warnings, []);
     assert.deepEqual(
