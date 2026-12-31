@@ -213,3 +213,15 @@ npm run build
 
 The complete v0.1 contract and limitations live in
 [`docs/architecture-contract-v0.1.md`](./docs/architecture-contract-v0.1.md).
+
+## Releases
+
+Publish a GitHub release with generated release notes:
+
+```sh
+gh release create <tag> --generate-notes
+```
+
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=Havesomecode/runtime-impact-graph)](https://github.com/Havesomecode/runtime-impact-graph/graphs/contributors)
